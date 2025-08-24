@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چت خصوصی</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- صفحه ورود و ثبت نام -->
+    <div id="auth-container">
+        <div class="form-container" id="login-form">
+            <h2>ورود به حساب کاربری</h2>
+            <input type="text" id="login-username" placeholder="نام کاربری" required>
+            <input type="password" id="login-password" placeholder="رمز عبور" required>
+            <button id="login-button">ورود</button>
+            <p>حساب کاربری ندارید؟ <a href="#" id="show-register">ثبت نام کنید</a></p>
+        </div>
+
+        <div class="form-container hidden" id="register-form">
+            <h2>ایجاد حساب کاربری</h2>
+            <input type="text" id="register-username" placeholder="نام کاربری" required>
+            <input type="password" id="register-password" placeholder="رمز عبور" required>
+            <input type="text" id="register-displayName" placeholder="نام نمایشی" required>
+            <button id="register-button">ثبت نام</button>
+            <p>قبلاً ثبت نام کرده‌اید؟ <a href="#" id="show-login">وارد شوید</a></p>
+        </div>
+    </div>
+
+    <!-- داشبورد اصلی چت (در ابتدا مخفی است) -->
+    <div id="chat-dashboard" class="hidden">
+        <div id="user-list-panel">
+            <div class="panel-header">
+                <h3>کاربران</h3>
+                <button id="logout-button">خروج</button>
+            </div>
+            <ul id="user-list">
+                <!-- لیست کاربران اینجا بارگذاری می‌شود -->
+            </ul>
+        </div>
+        <div id="chat-panel">
+            <div id="chat-header">
+                <h3 id="chat-with-user">یک کاربر را برای چت انتخاب کنید</h3>
+            </div>
+            <div id="message-area">
+            </div>
+            <div id="message-input-area" class="hidden">
+                <input type="text" id="message-input" placeholder="پیام خود را بنویسید...">
+                <button id="send-button">ارسال</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.5.0/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+   
+    <script src="script.js"></script>
+</body>
+</html>
